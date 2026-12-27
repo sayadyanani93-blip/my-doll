@@ -1,0 +1,303 @@
+այսօր այսքանը հասցրեցինք տես ինչպես է
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I AM A DOLL</title>
+<meta name="claude:search" content="Հայերեն մանկական նորաձևության խաղ։ Հագցրու տիկնիկին զգեստներ, կոշիկներ և աքսեսուարներ ու պահպանիր կերպարները։ Dress-up doll game.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf5ef;--card:#fff;--ink:#4a2a55;--pink:#e0559b;--lil:#e9defa;--stage:#f6e6e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#241a2b;--card:#33263d;--ink:#f8e9f6;--lil:#4b3a60;--stage:#d9c6e4}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#241a2b;--card:#33263d;--ink:#f8e9f6;--lil:#4b3a60;--stage:#d9c6e4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Armenian',sans-serif}
+.wrap{max-width:1040px;margin:auto;padding:12px}
+header{text-align:center}
+h1{font:clamp(30px,8vw,52px)/1.4 Pacifico,cursive;color:var(--pink);margin:0}
+header p{margin:0 0 10px;font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.stage{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:2;padding-bottom:6px}
+.doll{display:block;width:100%;height:min(68vh,640px);background:radial-gradient(ellipse at 50% 30%,#fffdf9,var(--stage) 75%);border-radius:160px 160px 20px 20px;border:6px solid var(--card)}
+.row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+button{font:600 14px 'Noto Sans Armenian',sans-serif;border:0;border-radius:99px;padding:9px 13px;background:var(--lil);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--pink)}
+button:disabled{opacity:.4;cursor:default}
+button.on,button.main{background:var(--pink);color:#fff}
+.item em{display:block;font-size:10px;color:#b0306c;font-style:normal}
+.panel{background:var(--card);border-radius:24px;padding:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px}
+.item{border-radius:16px;padding:4px;background:var(--stage);color:#4a2a55;border:3px solid transparent;font-size:11px}
+.item.on{background:#fff;color:#4a2a55;border-color:var(--pink)}
+.item svg{width:100%;height:80px;display:block}
+h2{font-size:20px;text-align:center}
+.saved{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.saved>div{background:var(--card);border-radius:18px;padding:8px;text-align:center}
+.saved .doll{height:200px}
+textarea{width:100%;min-height:60px;border-radius:12px;padding:8px}
+@media(max-width:760px){main{grid-template-columns:1fr}.doll{height:38vh}header p{font-size:13px}.stage .row{margin-top:5px}.stage button{font-size:12px;padding:7px 9px}}
+body{background:repeating-linear-gradient(90deg,#f6a8d01c 0 24px,transparent 24px 48px),var(--bg)}
+h1{text-shadow:0 2px 0 #fff,0 0 18px #ff8fca}
+.panel{background:linear-gradient(160deg,#ff9fce,#f472b6);border:4px solid #fff;box-shadow:0 8px 24px #d9468f40}
+.item{background:linear-gradient(#fff,#ffe0f0);box-shadow:inset 0 -5px 0 #ffc2e0}
+.item.on{box-shadow:0 0 0 4px #fff,0 0 18px 6px #fff}
+@media(min-width:761px){.panel{order:-1}}
+.mirror{position:relative;padding:18px 7% 8px}
+.mirror>.doll{border-radius:50%;border:10px solid #f472b6;background:radial-gradient(ellipse at 45% 30%,#fff,#e6ddff)}
+.bulb{position:absolute;width:13px;height:13px;margin:-6px;border-radius:50%;background:#fffbe0;box-shadow:0 0 10px 4px #ffd66b}
+.podium{height:26px;margin:-14px 12% 0;border-radius:50%;background:linear-gradient(#ffd9ec,#f286bd);box-shadow:0 9px 0 #d95c9c;position:relative;z-index:-1}
+.mirror.box{margin:8px 6% 0;padding:34px 22px 40px;border-radius:14px;background:radial-gradient(#fff 2px,transparent 3px) 0 0/22px 22px,#b9a4ee;box-shadow:0 10px 24px #5b3a8a55}
+.box>.doll{border-radius:8px;border:6px solid #fff;background:radial-gradient(ellipse,#fff,#ffd3e8)}
+.tag,.bow{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.tag{top:6px;font:18px Pacifico,cursive;color:#fff}.bow{bottom:0;font-size:36px}
+.wrap{max-width:1200px}
+main{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.panel{order:-1;position:sticky;top:env(safe-area-inset-top,0px);max-height:96vh;overflow-y:auto}
+.mirror .doll{height:70vh;max-height:860px}
+.mirror{padding:14px 5% 6px}
+@media(max-width:760px){.wrap{padding:6px}main{grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:6px}
+.panel{padding:6px;border-width:2px;border-radius:16px}
+.panel .row{flex-direction:column;gap:4px;margin:0}.panel .row button{font-size:11px;padding:7px 4px}
+.grid:not(.saved){grid-template-columns:1fr}
+.mirror{padding:8px 4px 4px}.mirror .doll{height:72vh;border-width:5px}.bulb{width:8px;height:8px;margin:-4px}
+.mirror.box{margin:4px 0 0;padding:28px 8px 36px}}
+.me{background:var(--card);border-radius:14px;padding:8px;margin-top:8px;text-align:center;font-size:12px}
+.me img{max-width:100%;border-radius:12px}.me input[type=file]{width:100%;margin:6px 0}
+.panel .me .row{flex-direction:row;justify-content:center;margin:4px 0 8px}
+.me .dot{width:28px;height:28px;padding:0}.me .sel{outline:3px solid var(--pink);outline-offset:2px}
+.panel{display:flex;flex-direction:column;height:96vh;overflow:hidden}
+.list{position:relative;overflow-y:auto;flex:1;min-height:0;margin-top:6px;overscroll-behavior:contain}
+.list h3{margin:10px 0 0;padding:5px;border-radius:99px;background:#fff;color:#b0306c;text-align:center;font-size:14px}
+.list .grid{margin-top:8px}
+@media(max-width:760px){.list h3{font-size:11px}.panel>.row{flex-direction:row;flex-wrap:wrap}.panel>.row button{font-size:9px;padding:5px 6px}}
+.over{position:fixed;inset:0;z-index:20;background:#3a1745aa;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px 12px}
+.card{max-width:420px;margin:auto;background:var(--card);border-radius:20px;padding:14px;text-align:center}
+.card img{max-width:100%;max-height:50vh;border-radius:12px;cursor:crosshair}.card .doll{height:220px;margin:8px 0}
+.up{display:inline-block;background:var(--pink);color:#fff;border-radius:99px;padding:10px 18px;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="root">Բեռնվում է…</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const {useState}=React, html=htm.bind(React.createElement);
+const PINK='#ef6fae',LIL='#a98be0',MINT='#7fcfc0',SKY='#86b8ef',SUN='#ffcf5c',RED='#e4546b',WHITE='#fffafc',DENIM='#5d7fb8',DARK='#514064',GOLD='#f2b632';
+const SKINS=[['#ffd8bf','#c98a72','#f7c5a8','#ffeadd'],['#f0bd94','#b57a55','#e3aa80','#fbd5b4'],['#c98d63','#8f5a3a','#b97c54','#dfa982'],['#8d5a3c','#5e3824','#7d4c31','#a97452']];
+const HAIRS=[['#7a4a35','#c9906a'],['#2b1d1a','#6b4a42'],['#e2b866','#ffe3a3'],['#a9431f','#e27a45']];
+const EYES=['#5b7f8f','#6b4226','#4f7d45','#3a3340'],STYLES=['Երկար','Կարճ','Փնջով','Պոչիկ','Երկու պոչ','Հյուսեր','Գանգուր'];
+const SHADOWS=['none','#b48be8','#5fb4e8','#ff86b7'],NAILS=['none','#e4355f','#ff77b9','#8d5bd6','#3fc1b0'],SOCKS=['none','#fffafc','#ff9fce','#a98be0','#514064'];
+const HEAD=[1,7,14,15,16,17];
+let SKIN,SH,MID,LT,HAIR,HL;
+const P=(d,fill,x={})=>html`<g><path d=${d} fill=${fill} stroke="#4a2a5540" strokeWidth="1" strokeLinejoin="round" ...${x}/><path d=${d} fill="url(#vol)"/></g>`;
+const limb=(d,w)=>html`<g>${L(d,SH,w)}${L(d,MID,w*.75)}${L(d,SKIN,w*.5)}${L(d,LT,w*.18)}</g>`;
+const L=(d,c,w)=>html`<path d=${d} fill="none" stroke=${c} strokeWidth=${w} strokeLinecap="round"/>`;
+const C=(x,y,r,f)=>html`<circle cx=${x} cy=${y} r=${r} fill=${f}/>`;
+const both=el=>html`<g>${el}<g transform="matrix(-1 0 0 1 300 0)">${el}</g></g>`;
+const SHORT='M118 152Q113 169 110 186',LONG='M118 152Q102 213 95 284';
+const sleeves=(s,c)=>{if(!s)return null;const d=s==1?SHORT:LONG,w=s==1?23:20;return both(html`<g>${L(d,c,w)}${L(d,'#00000018',w)}${L(d,c,w*.65)}${L(d,'#ffffff55',w*.2)}</g>`)};
+const deco=(k,y)=>k=='dot'?html`<g>${[[135,y],[165,y],[150,y+22],[120,y+42],[180,y+42],[150,y+60]].map(a=>C(a[0],a[1],4,'#fff'))}</g>`
+ :k=='line'?html`<g>${L(`M126 ${y}H174`,'#fff',5)}${L(`M120 ${y+24}H180`,'#fff',5)}</g>`
+ :k=='star'?html`<g fill=${SUN} fontSize="20" textAnchor="middle"><text x="135" y=${y+8}>★</text><text x="168" y=${y+34}>★</text><text x="142" y=${y+55}>★</text></g>`:null;
+
+const folds=(a,b,w)=>html`<g fill="none">${[-.6,-.2,.25,.65].map(k=>html`<path d=${`M${150+k*20} ${a}Q${150+k*w*.7} ${(a+b)/2} ${150+k*w} ${b}`} stroke="#3a174528" strokeWidth="4"/>`)}<path d=${`M${156-w} ${b-6}Q150 ${b+10} ${144+w} ${b-6}`} stroke="#ffffffaa" strokeWidth="1" strokeDasharray="3 3"/></g>`;
+/* [անուն, գույն, ...ձև] */
+const dress=(n,c,len,w,s,k)=>({n,el:html`<g>${sleeves(s,c)}${P('M126 141Q150 160 174 141L184 152L173 246H127L116 152Z',c)}${P(`M127 244H173L${150+w} ${len}Q150 ${len+20} ${150-w} ${len}Z`,c)}${folds(252,len,w)}${deco(k,268)}${L('M128 245H172',WHITE,7)}</g>`,v:'75 130 150 400'});
+const blouse=(n,c,s,k)=>({n,el:html`<g>${sleeves(s,c)}${P('M126 141Q150 160 174 141L184 152L172 220L177 258H123L128 220L116 152Z',c)}${deco(k,180)}</g>`,v:'80 130 140 150'});
+const skirt=(n,c,len,w,k)=>({n,el:html`<g>${P(`M126 244H174L${150+w} ${len}Q150 ${len+18} ${150-w} ${len}Z`,c)}${folds(252,len,w)}${deco(k,272)}${L('M127 246H173',DARK,4)}</g>`,v:'75 230 150 200'});
+const pants=(n,c,len,w)=>({n,el:html`<g>${P(`M126 244H174L183 288L${176+w} ${len}H153L150 308L147 ${len}H${124-w}L117 288Z`,c)}${L('M127 250H173',WHITE,3)}</g>`,v:`75 235 150 ${len-225}`});
+const shoe=(n,c,kind)=>({n,el:both(html`<g>${kind=='boot'?P('M122 478H146V544Q146 556 132 556H112Q108 540 124 534Z',c):P('M123 532Q134 544 145 532V550Q132 560 112 554Q112 542 123 532Z',c)}${kind=='strap'?L('M123 522H145',c,5):null}${kind=='sneak'?L('M113 553H144',WHITE,5):null}${kind=='strap'?C(134,544,4,WHITE):null}</g>`),v:kind=='boot'?'100 470 100 95':'100 505 100 60'});
+const bag=(n,c,d,h)=>({n,el:html`<g>${L(h,c,5)}${P(d,c)}${C(212,336,5,GOLD)}</g>`,v:'170 285 80 80'});
+const acc=(n,v,el)=>({n,v,el});
+
+const ITEMS={
+dress:[dress('Վարդագույն երազ',PINK,420,75,1,'dot'),dress('Արքայադուստր',LIL,510,95,1,'star'),dress('Ամառային',SUN,380,58,0,'line'),dress('Անանուխ',MINT,440,62,2),dress('Երեկոյան',RED,500,55,0),dress('Երկնագույն',SKY,400,70,2,'dot')],
+top:[blouse('Սպիտակ շապիկ',WHITE,1),blouse('Գծավոր',SKY,1,'line'),blouse('Աստղիկ',LIL,2,'star'),blouse('Կետավոր',RED,0,'dot'),blouse('Սվիտեր',MINT,2)],
+bottom:[skirt('Վարդագույն փեշ',PINK,360,58),skirt('Կետավոր փեշ',DARK,410,56,'dot'),pants('Ջինս',DENIM,530,0),pants('Շորտ',SUN,338,4),pants('Լայն տաբատ',LIL,530,13)],
+shoe:[shoe('Բալետկա',PINK,'flat'),shoe('Կոշիկ ժապավենով',RED,'strap'),shoe('Սպորտային',SKY,'sneak'),shoe('Երկարաճիտ',DARK,'boot')],
+bag:[bag('Սրտիկ',RED,'M212 364Q172 336 193 318Q205 310 212 326Q219 310 231 318Q252 336 212 364Z','M194 322Q206 280 228 320'),bag('Քառակուսի',LIL,'M188 320H236V360H188Z','M196 320Q208 282 226 320'),bag('Կլոր',SUN,'M188 338A24 24 0 1 0 236 338A24 24 0 1 0 188 338Z','M196 322Q208 282 228 322')],
+acc:[
+acc('Ժապավեն','165 25 70 50',html`<g>${P('M190 50L170 36V64ZM190 50L212 36V64Z',PINK)}${C(190,50,7,RED)}</g>`),
+acc('Թագ','120 8 60 45',html`<g>${P('M126 45L122 16L138 30L150 10L162 30L178 16L174 45Q150 36 126 45Z',GOLD)}${C(150,33,4,RED)}</g>`),
+acc('Ծաղիկ','90 40 45 45',html`<g>${[[112,54],[121,61],[117,71],[107,71],[103,61]].map(a=>C(a[0],a[1],7,WHITE))}${C(112,64,6,SUN)}</g>`),
+acc('Ակնոց','112 65 76 40',html`<g fill="#ffffff33" stroke=${DARK} strokeWidth="3"><circle cx="134" cy="85" r="13"/><circle cx="166" cy="85" r="13"/><path d="M147 83Q150 80 153 83"/></g>`),
+acc('Վզնոց','125 125 50 50',html`<g>${L('M137 138Q150 165 163 138',GOLD,3)}${C(150,155,6,SKY)}</g>`),
+acc('Ականջօղեր','95 85 110 35',both(html`<g>${C(108,97,4,GOLD)}${C(108,108,6,PINK)}</g>`)),
+acc('Ապարանջան','75 260 40 40',html`<g>${L('M87 279L105 281',GOLD,7)}${C(96,281,4,MINT)}</g>`)]};
+
+const coat=(n,c,len)=>({n,v:'80 130 140 200',el:html`<g>${sleeves(2,c)}${both(P(`M140 140L118 150L128 220L120 ${len}H142L143 190Z`,c))}${C(143,215,3,GOLD)}</g>`});
+ITEMS.coat=[coat('Ջինսե բաճկոն',DENIM,262),coat('Վարդագույն ժակետ',PINK,285),coat('Երկար վերարկու',LIL,390)];
+ITEMS.acc.push(
+acc('Գլխարկ','95 5 110 65',P('M115 52Q115 15 150 15Q185 15 185 52Q205 56 200 62Q150 48 100 62Q95 56 115 52Z',SKY)),
+{...acc('Թևեր','30 100 240 220',both(P('M140 165C100 100 40 110 50 180C55 220 100 215 125 205C70 230 70 300 100 300C125 300 140 240 142 200Z','#cdefffcc'))),back:true},
+acc('Կախարդական փայտիկ','60 240 60 100',html`<g>${L('M96 318L76 268',LIL,4)}<text x="74" y="276" fontSize="32" fill=${GOLD} textAnchor="middle">★</text></g>`),
+acc('Շարֆ','110 115 80 110',html`<g>${L('M135 134Q150 148 165 134',RED,11)}${L('M160 143L166 205',RED,11)}</g>`),
+acc('Գոտի','115 225 70 45',html`<g>${L('M127 246H173',DARK,7)}${C(150,246,6,GOLD)}</g>`),
+acc('Ականջակալ','90 20 120 90',html`<g>${L('M108 82C102 20 198 20 192 82',PINK,6)}${both(L('M108 76V94',LIL,13))}</g>`),
+acc('Ժամացույց','185 260 40 40',html`<g>${L('M196 281L213 279',DARK,6)}${C(204,280,6,GOLD)}</g>`));
+const crown=(n,d,c,dots)=>acc(n,'110 10 80 50',html`<g>${P(d,c)}${dots.map(a=>C(a[0],a[1],4,a[2]))}</g>`);
+ITEMS.acc.push(
+crown('Մարգարտյա թագ','M120 47Q150 12 180 47Q150 33 120 47Z','#e8e8f4',[[132,32,'#fff'],[150,26,'#fff'],[168,32,'#fff']]),
+crown('Սրտիկ թագ','M122 46L126 28L140 36C132 20 150 14 150 25C150 14 168 20 160 36L174 28L178 46Q150 36 122 46Z',PINK,[[150,31,'#fff']]),
+crown('Ծաղկեպսակ','M112 54Q150 22 188 54Q150 36 112 54Z',MINT,[[116,50,PINK],[131,40,SUN],[150,36,'#fff'],[169,40,SUN],[184,50,PINK]]),
+crown('Աստղային թագ','M122 47L120 30L136 36L140 16L150 32L160 16L164 36L180 30L178 47Q150 37 122 47Z','#cfd9ff',[[140,17,SUN],[160,17,SUN],[150,40,SKY]]));
+const LIPS=['#e05580','#d92f45','#ff8a65','#a8457f'];
+const BGS=[['Ստուդիա',''],['Պալատ','linear-gradient(#fff1c9,#f7b6d9)'],['Ծովափ','linear-gradient(#aee4ff 62%,#ffe5ac 62%)'],['Այգի','linear-gradient(#d4f1ff 68%,#a9dc8c 68%)'],['Գիշեր','linear-gradient(#2d245c,#8c6fc4)']];
+const gown=(n,c,skirt,s,extra)=>({n,v:'65 130 170 420',el:html`<g>${sleeves(s,c)}${skirt}${P('M126 141Q150 160 174 141L184 152L173 246H127L116 152Z',c)}${extra}</g>`});
+const flare=(c,len,w)=>P(`M127 244H173L${150+w} ${len}Q150 ${len+18} ${150-w} ${len}Z`,c);
+const tiers=(a,len,w)=>html`<g>${[3,2,1].map(i=>html`<g key=${i}>${flare(a[i-1],244+(len-244)*i/3,30+(w-30)*i/3)}</g>`)}</g>`;
+const belt=c=>L('M128 245H172',c,7);
+const gems=(c,pts)=>pts.map(a=>C(a[0],a[1],3,c));
+const SPARK=[[138,170],[160,188],[146,215],[140,285],[170,320],[125,360],[155,385],[182,425],[118,440],[148,465]];
+ITEMS.dress.push(
+gown('Հարսանեկան',WHITE,tiers(['#fff','#f6f0ff','#fffafc'],535,95),1,html`<g>${belt(GOLD)}${gems('#d9d0f5',SPARK)}</g>`),
+gown('Պարահանդեսի','#f58cc2',tiers(['#ff9fce','#f58cc2','#e974b4'],525,95),0,html`<g>${belt('#fff')}${C(150,247,7,GOLD)}</g>`),
+gown('Ծնունդի','#ff9fce',tiers(['#ff9fce','#ffd66b','#86d8ef'],420,85),1,belt('#a98be0')),
+gown('Բալետային','#e6d4ff',tiers(['#f1e6ff','#e6d4ff','#d5bdf5'],345,80),0,belt(PINK)),
+gown('Ջրահարս','#35b8b0',P('M127 244H173Q198 290 168 440Q176 500 215 535Q150 560 85 535Q124 500 132 440Q102 290 127 244Z','#35b8b0'),0,gems('#c8fff6',SPARK.slice(0,8))),
+gown('Ամանորյա',RED,flare(RED,430,75),2,html`<g>${belt(DARK)}${L('M80 431Q150 450 220 431','#fff',13)}${L('M132 143Q150 158 168 143','#fff',9)}</g>`),
+gown('Ոսկե փայլ','#e9b949',flare('#e9b949',510,72),0,gems('#fff6c9',SPARK)),
+gown('Աստղալից գիշեր','#2f3170',flare('#2f3170',530,88),2,html`<g>${belt('#cfd9ff')}${gems(SUN,SPARK)}</g>`));
+const CATS=[['dress','Զգեստներ'],['top','Վերնազգեստներ'],['bottom','Փեշ / տաբատ'],['shoe','Կոշիկներ'],['bag','Պայուսակներ'],['acc','Աքսեսուարներ'],['coat','Բաճկոններ'],['me','Իմ տիկնիկը']];
+const START={coat:null,look:[0,0,0,0,0,0],dress:null,top:0,bottom:0,shoe:0,bag:null,acc:[]};
+
+function Doll({o,label,png}){
+ if(png.body){const ids=['body','underwear',...(o.dress==null?[id('bottom',o.bottom),id('top',o.top)]:[id('dress',o.dress)]),id('coat',o.coat),id('shoe',o.shoe),id('bag',o.bag),...o.acc.map(i=>id('acc',i))];
+  return html`<svg className="doll" viewBox="0 0 1200 2000" role="img" aria-label=${label||'Տիկնիկ'}>${ids.map(k=>k&&png[k]?html`<image key=${k} href=${png[k]} width="1200" height="2000"/>`:null)}</svg>`}
+ const g=(k,i)=>i==null?null:ITEMS[k][i].el;
+ const [sk,hr,ey,st,lp=0,bg=0,ew=0,nl=0,sc=0]=o.look||START.look;
+ [SKIN,SH,MID,LT]=SKINS[sk];[HAIR,HL]=HAIRS[hr];
+ return html`<svg className="doll" style=${bg?{background:BGS[bg][1]}:null} viewBox="55 0 190 570" role="img" aria-label=${label||'Տիկնիկ'}>
+ ${ITEMS.acc.map((a,i)=>a.back&&o.acc.includes(i)?html`<g key=${i}>${a.el}</g>`:null)}
+ <ellipse cx="150" cy="555" rx="75" ry="9" fill="#4a2a5522"/>
+ ${P(st==0||st==6?'M150 30C90 30 100 100 96 150Q80 205 112 232Q120 190 135 170H165Q180 190 188 232Q220 205 204 150C200 100 210 30 150 30Z':'M150 30C95 30 100 80 100 128Q112 142 130 125H170Q188 142 200 128C200 80 205 30 150 30Z',HAIR)}
+ ${st==3||st==4?html`<g>${P('M185 70C235 80 220 140 232 195C200 180 200 120 180 100Z',HAIR)}${C(188,80,7,PINK)}</g>`:null}
+ ${st==4?html`<g>${P('M115 70C65 80 80 140 68 195C100 180 100 120 120 100Z',HAIR)}${C(112,80,7,PINK)}</g>`:null}
+ ${st==5?both(html`<g>${[112,128,144,160,176,192].map((y,i)=>html`<ellipse key=${y} cx=${106+i%2*4} cy=${y} rx="11" ry="12" fill=${HAIR} stroke=${HL} />`)}${C(108,207,6,PINK)}</g>`):null}
+ ${st==6?both(html`<g>${[[105,95],[98,118],[106,140],[97,162],[105,184],[100,206],[115,222]].map(a=>html`<circle key=${a[1]} cx=${a[0]} cy=${a[1]} r="14" fill=${HAIR} stroke=${HL} />`)}</g>`):null}
+ ${st==2?html`<g>${C(150,27,19,HAIR)}${L('M137 22Q150 12 163 22',HL,2)}</g>`:null}
+ ${both(P('M121 280H148L143 400Q149 455 139 546H130Q119 455 126 400Z',SKIN,{stroke:'none'}))}
+ ${o.shoe==null?both(html`<g>${P('M130 540Q129 548 121 553Q116 560 124 561L140 559Q144 550 139 540Z',SKIN,{stroke:SH})}${[[121,559,3],[126,560,2.6],[130.5,560,2.4],[134.5,559.5,2.2],[138,558.5,2]].map(t=>html`<circle cx=${t[0]} cy=${t[1]} r=${t[2]} fill=${SKIN} stroke=${SH} strokeWidth=".7"/>`)}${nl?[[121,561],[126,561.5],[130.5,561],[134.5,560.5],[138,559]].map(t=>C(t[0],t[1],1.3,NAILS[nl])):null}</g>`):null}
+ ${P('M140 112H160V138L182 146L173 245Q184 268 181 295H119Q116 268 127 245L118 146L140 138Z',SKIN,{stroke:'none'})}
+ ${both(html`<g>${limb('M118 153Q100 220 94 298',15)}${P('M89 292Q85 303 88 312Q95 316 101 311Q103 301 99 292Z',SKIN,{stroke:SH})}${[['M90 310L88 322',3.4],['M93.5 311L93 327',3.5],['M97 311L98 326',3.5],['M100 309L102.5 320',3]].map(a=>html`<g>${L(a[0],SH,a[1]+.8)}${L(a[0],SKIN,a[1])}</g>`)}${L('M99 297Q106 303 106 312',SH,5)}${L('M99 297Q106 303 106 312',SKIN,4)}${nl?[[88,322],[93,327],[98,326],[102.5,320],[106,312]].map(a=>C(a[0],a[1],1.9,NAILS[nl])):null}</g>`)}
+ ${P('M127 180Q150 192 173 180L173 245L181 295L155 300H145L119 295L127 245Z','#e4d3f7')}
+  ${sc?both(html`<g>${P('M123 478H144L140 546H129Z',SOCKS[sc])}${L('M124 483H143','#ffffffaa',3)}</g>`):null}
+ ${o.dress==null?html`<g>${g('bottom',o.bottom)}${g('top',o.top)}</g>`:g('dress',o.dress)}
+ ${g('coat',o.coat)}
+ ${g('shoe',o.shoe)}
+ <ellipse className="head" cx="150" cy="80" rx="42" ry="46" fill=${SKIN}/>
+ ${both(html`<g>${L('M124 69Q133 64 142 69',HAIR,2.5)}<ellipse cx="134" cy="77" rx="10" ry="5" fill=${SHADOWS[ew]} opacity=".75"/><ellipse cx="134" cy="84" rx="7" ry="9" fill="#fff"/>${C(134,85,6,EYES[ey])}${C(134,85,3,'#221030')}${C(136,82,2,'#fff')}${L('M126 78Q134 71 142 78M127 79L122 75','#3a2030',2.5)}<ellipse cx="124" cy="101" rx="7" ry="4" fill="#ff8fa855"/></g>`)}
+ ${L('M149 94Q147 100 152 101',SH,2)}
+ ${P('M139 108Q150 121 161 108Q150 112 139 108Z',LIPS[lp])}
+ ${P('M108 90C95 45 125 29 150 30C180 29 207 48 192 92Q188 62 168 50Q150 74 108 70Z',HAIR)}
+ ${both(html`<g opacity=".6">${L('M146 36Q108 45 109 85',HL,2)}${L('M140 40Q118 55 112 80',HL,1.5)}${st==0||st==6?L('M106 110Q98 160 110 215',HL,2.5):null}${st==0||st==6?L('M112 125Q106 170 120 195',HL,1.5):null}</g>`)}
+ ${ITEMS.acc.map((a,i)=>!a.back&&o.acc.includes(i)?html`<g key=${i}>${a.el}</g>`:null)}
+ ${g('bag',o.bag)}
+ </svg>`;
+}
+
+const id=(k,i)=>i==null?null:k+'-'+(i+1);
+const NAMES=['body','underwear',...Object.keys(ITEMS).flatMap(k=>ITEMS[k].map((x,i)=>id(k,i)))];
+const idb=()=>new Promise((ok,no)=>{const q=indexedDB.open('iamadoll',1);q.onupgradeneeded=()=>q.result.createObjectStore('png');q.onsuccess=()=>ok(q.result);q.onerror=no});
+const size=f=>new Promise(ok=>{const u=URL.createObjectURL(f),m=new Image;m.onload=()=>ok(m.width+'x'+m.height);m.onerror=()=>ok('');m.src=u});
+const KEY='iamadoll-v1';
+const valid=a=>Array.isArray(a)&&a.every(s=>s&&s.o&&Array.isArray(s.o.acc)&&['dress','top','bottom','shoe','bag','coat'].every(k=>s.o[k]==null||ITEMS[k][s.o[k]])&&s.o.acc.every(i=>ITEMS.acc[i])&&(!s.o.look||[SKINS,HAIRS,EYES,STYLES,LIPS,BGS,SHADOWS,NAILS,SOCKS].every((a,i)=>a[s.o.look[i]||0])));
+let initial=[],canStore=true;
+try{localStorage.setItem(KEY+'t','1');localStorage.removeItem(KEY+'t')}catch(e){canStore=false}
+try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');if(valid(a))initial=a}catch(e){}
+
+function App(){
+ const [h,setH]=useState({list:[START],i:0}),[cat,setCat]=useState('dress'),[saved,setSaved]=useState(initial),[ok,setOk]=useState(canStore),[msg,setMsg]=useState(''),[del,setDel]=useState(null),[code,setCode]=useState('');
+ const o=h.list[h.i];
+ const [photo,setPhoto]=useState(''),[adult,setAdult]=useState(false);
+ const [open,setOpen]=useState(false),[step,setStep]=useState(0);
+ const tap=e=>{const m=e.currentTarget,q=m.getBoundingClientRect(),c=document.createElement('canvas');c.width=m.naturalWidth;c.height=m.naturalHeight;const x=c.getContext('2d');x.drawImage(m,0,0);
+  const at=(v,size)=>Math.max(0,Math.min(size-7,Math.round(v*size)-3));
+  const d=x.getImageData(at((e.clientX-q.left)/q.width,c.width),at((e.clientY-q.top)/q.height,c.height),7,7).data,sum=[0,0,0];
+  for(let i=0;i<d.length;i+=4)for(let k=0;k<3;k++)sum[k]+=d[i+k]/49;
+  const list=[SKINS.map(a=>a[0]),HAIRS.map(a=>a[0]),EYES][step],far=h=>sum.reduce((t,v,k)=>t+(v-parseInt(h.slice(1+k*2,3+k*2),16))**2,0);
+  const best=list.reduce((b,h,i)=>far(h)<far(list[b])?i:b,0),l=o.look||START.look;
+  apply({...o,look:[0,1,2,3,4,5,6,7,8].map(k=>k==step?best:l[k]||0)});setStep(step+1)};
+ const [box,setBox]=useState(false);
+ const [png,setPng]=useState({}),[note,setNote]=useState('');
+ React.useEffect(()=>{idb().then(db=>{const q=db.transaction('png').objectStore('png').openCursor();q.onsuccess=()=>{const c=q.result;if(c){setPng(p=>({...p,[c.key]:c.value}));c.continue()}}}).catch(()=>{})},[]);
+ const add=async e=>{const bad=[],files=[...e.target.files];e.target.value='';let kept=true;
+  for(const f of files){const n=f.name.toLowerCase().replace(/\.png$/,'');
+   if(!NAMES.includes(n)||await size(f)!='1200x2000'){bad.push(f.name);continue}
+   const url=await new Promise(ok=>{const x=new FileReader;x.onload=()=>ok(x.result);x.readAsDataURL(f)});
+   setPng(p=>({...p,[n]:url}));
+   try{const db=await idb();await new Promise((ok,no)=>{const t=db.transaction('png','readwrite');t.objectStore('png').put(url,n);t.oncomplete=ok;t.onerror=no})}catch(x){kept=false}}
+  setNote((bad.length?'Չընդունվեց (անունը կամ չափը սխալ է)՝ '+bad.join(', '):'Ֆայլերն ավելացվեցին')+(kept?'':'։ Դրանք չեն պահպանվի էջը փակելուց հետո'))};
+ const clear=()=>{setPng({});setNote('');idb().then(db=>db.transaction('png','readwrite').objectStore('png').clear()).catch(()=>{})};
+ const missing=NAMES.filter(n=>!png[n]);
+ const apply=n=>{setMsg('');setH(p=>({list:[...p.list.slice(0,p.i+1),n],i:p.i+1}))};
+ const pick=(cat,i)=>{
+  if(cat=='acc')apply({...o,acc:o.acc.includes(i)?o.acc.filter(x=>x!=i):[...o.acc.filter(x=>!(HEAD.includes(i)&&HEAD.includes(x))),i]});
+  else if(cat=='top'||cat=='bottom'){if(o.dress!=null||o[cat]!==i)apply({...o,dress:null,[cat]:i})}
+  else apply({...o,[cat]:o[cat]===i?null:i});
+ };
+ const store=a=>{setSaved(a);try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){setOk(false)}};
+ const save=()=>{const id=saved.reduce((m,s)=>Math.max(m,s.id),0)+1;store([...saved,{id,o}]);setMsg('Կերպարը պահպանվեց ✨')};
+ const load=()=>{try{const a=JSON.parse(code);if(!valid(a))throw 0;store(a);setMsg('Կերպարները վերականգնվեցին')}catch(e){setMsg('Կոդը սխալ է։ Տեղադրիր ամբողջ կոդը։')}};
+ const on=(cat,i)=>cat=='acc'?o.acc.includes(i):cat=='top'||cat=='bottom'?o.dress==null&&o[cat]===i:o[cat]===i;
+ return html`<div className="wrap">
+ <svg width="0" height="0" style=${{position:'absolute'}} aria-hidden="true"><defs>
+  <linearGradient id="vol"><stop offset="0" stopColor="#3b0a35" stopOpacity=".38"/><stop offset=".28" stopColor="#3b0a35" stopOpacity="0"/><stop offset=".42" stopColor="#fff" stopOpacity=".32"/><stop offset=".62" stopColor="#fff" stopOpacity="0"/><stop offset="1" stopColor="#3b0a35" stopOpacity=".42"/></linearGradient>
+  ${SKINS.map((c,i)=>html`<radialGradient key=${i} id=${'face'+i} cx=".45" cy=".4" r=".65"><stop offset="0" stopColor=${c[3]}/><stop offset=".65" stopColor=${c[0]}/><stop offset="1" stopColor=${c[1]}/></radialGradient>`)}
+ </defs></svg>
+ <header><h1>I AM A DOLL</h1><p>Քո տիկնիկը։ Քո ոճը։ Քո աշխարհը։</p></header>
+ <main>
+ <section className="stage"><div className=${box?'mirror box':'mirror'}><${Doll} o=${o} png=${png}/>
+  ${box?html`<span className="tag">I AM A DOLL</span><span className="bow">🎀</span>`:Array.from({length:22},(_,i)=>html`<span key=${i} className="bulb" style=${{left:50+42*Math.cos(i*Math.PI/11)+'%',top:50+47*Math.sin(i*Math.PI/11)+'%'}}></span>`)}
+  </div>${box?null:html`<div className="podium"></div>`}
+  <div className="row">
+   <button disabled=${h.i==0} onClick=${()=>setH({...h,i:h.i-1})}>↶ Հետարկել</button>
+   <button disabled=${h.i==h.list.length-1} onClick=${()=>setH({...h,i:h.i+1})}>↷ Կրկնել</button>
+   <button onClick=${()=>apply({...START,look:o.look})}>Սկսել նորից</button>
+   <button onClick=${()=>{const n=k=>Math.floor(Math.random()*ITEMS[k].length),d=Math.random()<.5;apply({...o,dress:d?n('dress'):null,top:n('top'),bottom:n('bottom'),shoe:n('shoe'),bag:n('bag'),coat:null,acc:[n('acc')]})}}>🎲 Անակնկալ</button>
+   <button className="main" onClick=${save}>♥ Պահպանել իմ կերպարը</button>
+   <button className="main" onClick=${()=>setOpen(true)}>📷 Իմ նկարը</button>
+   <button onClick=${()=>setBox(!box)}>${box?'✨ Վերադառնալ հայելուն':'🎁 Դնել տուփի մեջ'}</button>
+  </div><div role="status" style=${{textAlign:'center',minHeight:18}}>${msg}</div>
+ </section>
+ <section className="panel"><div className="row">${CATS.map(([k,n])=>html`<button key=${k} className=${cat==k?'on':''} onClick=${()=>{setCat(k);const e=document.getElementById('s-'+k);e.parentNode.scrollTo({top:e.offsetTop,behavior:'smooth'})}}>${n}</button>`)}</div>
+  <div className="list">${CATS.map(([k,n])=>html`<div key=${k} id=${'s-'+k}><h3>${n}</h3>${k=='me'?html`<div className="me">
+   ${[['Մաշկ',SKINS.map(c=>c[0])],['Մազեր',HAIRS.map(c=>c[0])],['Աչքեր',EYES],['Սանրվածք',STYLES],['Շրթներկ',LIPS],['Ֆոն',BGS.map(b=>b[0])],['Ստվերաներկ',SHADOWS],['Եղունգներ',NAILS],['Գուլպաներ',SOCKS]].map(([n,a],j)=>html`<div key=${n}><b>${n}</b><div className="row">${a.map((v,i)=>{const l=o.look||START.look;return html`<button key=${i} className=${((l[j]||0)==i?'sel ':'')+(j<3||j==4||j>5?'dot':'')} aria-label=${n+' '+(i+1)} aria-pressed=${(l[j]||0)==i} style=${j<3||j==4||j>5?{background:v}:null} onClick=${()=>apply({...o,look:[0,1,2,3,4,5,6,7,8].map(k=>k==j?i:l[k]||0)})}>${v=='none'?'✕':j<3||j==4||j>5?'':v}</button>`})}</div></div>`)}
+   <button className="main" onClick=${()=>setOpen(true)}>📷 Իմ նկարը</button>
+  </div>`:html`<div className="grid">${ITEMS[k].map((it,i)=>html`<button key=${k+i} className=${'item'+(on(k,i)?' on':'')} aria-pressed=${on(k,i)} onClick=${()=>pick(k,i)}>${png.body&&png[id(k,i)]?html`<svg viewBox="0 0 1200 2000"><image href=${png[id(k,i)]} width="1200" height="2000"/></svg>`:html`<svg viewBox=${it.v} aria-hidden="true">${it.el}</svg>`}${it.n}${png.body&&!png[id(k,i)]?html`<em>PNG չկա</em>`:null}</button>`)}</div>`}</div>`)}</div>
+ </section>
+ </main>
+ ${open?html`<div className="over" role="dialog" aria-label="Իմ նկարը"><div className="card">
+  <button onClick=${()=>setOpen(false)}>✕ Փակել</button>
+  <p>Նկարը մնում է միայն քո սարքում։ Այն չի ուղարկվում և չի պահպանվում։</p>
+  ${!adult?html`<button className="main" onClick=${()=>setAdult(true)}>Ծնողս կողքիս է, շարունակել</button>`
+  :html`<label className="up">📷 Ընտրել նկար<input type="file" accept="image/*" hidden onChange=${e=>{const f=e.target.files[0];e.target.value='';if(f){const x=new FileReader;x.onload=()=>{setPhoto(x.result);setStep(0)};x.readAsDataURL(f)}}}/></label>`}
+  ${photo?html`<div><p role="status"><b>${['Սեղմիր նկարի վրա՝ այտիդ','Հիմա սեղմիր մազերիդ վրա','Հիմա սեղմիր աչքիդ գունավոր մասի վրա','Պատրաստ է։ Սանրվածքն ընտրիր «Իմ տիկնիկը» բաժնում։'][step]}</b></p>
+   <img src=${photo} alt="Իմ լուսանկարը" onClick=${step<3?tap:null}/>
+   <${Doll} o=${o} png=${png}/>
+   <button onClick=${()=>setStep(0)}>Նորից ընտրել գույները</button> <button onClick=${()=>{setPhoto('');setStep(0)}}>Հեռացնել նկարը</button></div>`:null}
+ </div></div>`:null}
+ <h2>Իմ կերպարները (${saved.length})</h2>
+ ${saved.length==0?html`<p style=${{textAlign:'center'}}>Հագցրու տիկնիկին և սեղմիր «Պահպանել իմ կերպարը»։</p>`:null}
+ <div className="grid saved">${saved.map(s=>html`<div key=${s.id}><${Doll} o=${s.o} png=${png} label=${'Կերպար '+s.id}/><b>Կերպար ${s.id}</b>
+  <div className="row"><button onClick=${()=>{apply(s.o);window.scrollTo(0,0)}}>Հագցնել</button>
+  <button className=${del==s.id?'on':''} onClick=${()=>{if(del==s.id){store(saved.filter(x=>x.id!=s.id));setDel(null)}else setDel(s.id)}}>${del==s.id?'Հաստատել':'Ջնջել'}</button></div></div>`)}</div>
+ <details style=${{margin:'16px 0'}}><summary>Մեծերի համար՝ իրատեսական PNG պատկերներ (${NAMES.length-missing.length}/${NAMES.length})</summary>
+  <p>Այժմ երևացողները ժամանակավոր գծանկարներ են։ Ընտրիր թափանցիկ ֆոնով, 1200×2000 չափի PNG ֆայլեր (body.png-ն՝ տիկնիկն է)։ Երբ body.png-ն ավելացվի, խաղը կանցնի PNG շերտերին։</p>
+  <input type="file" accept="image/png" multiple onChange=${add}/> <button onClick=${clear}>Հեռացնել PNG-ները</button>
+  <p role="status">${note}</p><p>Պակասող ֆայլերը՝ ${missing.map(n=>n+'.png').join(', ')||'չկան'}</p>
+ </details>
+ <details style=${{margin:'16px 0'}} open=${!ok}><summary>Պահուստային կոդ</summary>
+  <p>${ok?'Կերպարները պահվում են այս դիտարկիչում։ Այլ սարք տեղափոխելու համար պատճենիր կոդը։':'Այս դիտարկիչը չի թույլատրում պահպանել։ Փակելուց առաջ պատճենիր կոդը, հետո տեղադրիր այստեղ։'}</p>
+  <textarea readOnly value=${JSON.stringify(saved)} onFocus=${e=>e.target.select()} aria-label="Իմ կոդը"></textarea>
+  <textarea placeholder="Տեղադրիր կոդը այստեղ" value=${code} onChange=${e=>setCode(e.target.value)}></textarea>
+  <button onClick=${load}>Վերականգնել</button>
+ </details>
+ </div>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+</script>
+</body>
+</html>

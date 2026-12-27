@@ -1,0 +1,6 @@
+{
+  "name": "I AM A DOLL",
+  "description": "Հայերեն մանկական նորաձևության խաղ։ Հագցրու տիկնիկին զգեստներ, կոշիկներ և աքսեսուարներ ու պահպանիր կերպարները։",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
